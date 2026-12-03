@@ -7,18 +7,19 @@ def get_env_variable(key)
 	return (ENV[key] == nil || ENV[key] == "") ? nil : ENV[key]
 end
 
-ac_module = get_env_variable("AC_MODULE") || abort('Missing module.')
-ac_repo_path = get_env_variable("AC_REPOSITORY_DIR") || abort('Missing repo path.')
-ac_output_folder = get_env_variable("AC_OUTPUT_DIR") || abort('Missing output folder.')
-ac_project_path = get_env_variable("AC_PROJECT_PATH") || "."
-ac_dependency_configuration = "implementation"
-
 def run_command(command)
     puts "@@[command] #{command}"
     unless system(command)
       exit $?.exitstatus
     end
 end
+
+if __FILE__ == $PROGRAM_NAME
+ac_module = get_env_variable("AC_MODULE") || abort('Missing module.')
+ac_repo_path = get_env_variable("AC_REPOSITORY_DIR") || abort('Missing repo path.')
+ac_output_folder = get_env_variable("AC_OUTPUT_DIR") || abort('Missing output folder.')
+ac_project_path = get_env_variable("AC_PROJECT_PATH") || "."
+ac_dependency_configuration = "implementation"
 
 gradlew_folder_path = ""
 if Pathname.new("#{ac_project_path}").absolute?
@@ -38,8 +39,10 @@ end
 run_command("#{command} >> #{dependency_report_path}")
 puts "Exporting AC_ANDROID_DEPENDENCY_REPORT_PATH=#{dependency_report_path}"
 
-open(ENV['AC_ENV_FILE_PATH'], 'a') { |f|
+ac_env_file_path = get_env_variable("AC_ENV_FILE_PATH") || abort('Missing AC_ENV_FILE_PATH.')
+open(ac_env_file_path, 'a') { |f|
     f.puts "AC_ANDROID_DEPENDENCY_REPORT_PATH=#{dependency_report_path}"
 }
 
 exit 0
+end

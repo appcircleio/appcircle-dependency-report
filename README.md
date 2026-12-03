@@ -12,3 +12,13 @@ Rendering the dependency tree is particularly useful if you’d like to identify
  - `$AC_DEPENDENCY_CONFIGURATION`: To focus on the information about one configuration.
 
 The output will place in the Output folder which is for the upload artifacts.
+
+## Running tests
+
+Requires [RSpec](https://rspec.info) gem and Ruby standard library. No Gemfile or Bundler needed.
+
+```bash
+ruby test/test_main.rb
+```
+
+A pass/fail summary and a coverage report are printed at the end of each run.
